@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [10.0.9] - 2026-12-16
+
+### Changed
+
+- The PHP configuration comes from `bfren/php` 4.0.8, which is unchanged from 4.0.7.
+
+### Security
+
+- Base image updated to `bfren/nginx` [9.1.2](https://github.com/bfren/docker-nginx/blob/v9.1.2/CHANGELOG.md), which
+  updates nginx to 1.30.9 for PHP 8.3, 8.4 and 8.5 (Alpine 3.24), fixing six vulnerabilities. It also fixes a
+  use-after-free in BusyBox `awk` (CVE-2026-38753) in every image.
+- PHP 8.2 (Alpine 3.22) stays on nginx 1.28.3, with a newer build that fixes CVE-2026-132779. When this version was
+  released, Alpine had not added the fixes in nginx 1.30.9 to its nginx package for Alpine 3.22 - use PHP 8.3 or later
+  to get them.
+
 ## [10.0.8] - 2026-12-09
 
 ### Changed
@@ -91,6 +106,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Images are built and published by the shared `bfren/docker` build workflow (`build.yml`), replacing the separate
   `dev.yml` and `publish.yml` workflows.
 
+[10.0.9]: https://github.com/bfren/docker-nginx-php/compare/v10.0.8...v10.0.9
 [10.0.8]: https://github.com/bfren/docker-nginx-php/compare/v10.0.7...v10.0.8
 [10.0.7]: https://github.com/bfren/docker-nginx-php/compare/v10.0.6...v10.0.7
 [10.0.6]: https://github.com/bfren/docker-nginx-php/compare/v10.0.5...v10.0.6
