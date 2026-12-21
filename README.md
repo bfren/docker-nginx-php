@@ -56,14 +56,14 @@ Open `http://localhost:8080`. Requests for files that don't exist are sent to `/
 
 Images are published to Docker Hub (`bfren/nginx-php`) and Quay.io (`quay.io/bfren/nginx-php`) for `linux/amd64`, `linux/arm/v7` and `linux/arm64`. Tags start with the PHP version.
 
-| Tag                | Example            | Use when                                              |
-| ------------------ | ------------------ | ----------------------------------------------------- |
-| `phpX.Y`           | `php8.5`           | You want the latest image for a PHP version           |
-| `phpX.Y-MAJOR`     | `php8.5-10`        | You want updates, but not breaking changes            |
-| `phpX.Y-MINOR`     | `php8.5-10.0`      | You want fixes only - **recommended for building on** |
-| `phpX.Y-VERSION`   | `php8.5-10.0.9`    | You want to pin this image exactly                    |
-| `phpX.Y.Z`         | `php8.5.13`        | You want an exact PHP release                         |
-| `phpX.Y.Z-VERSION` | `php8.5.13-10.0.9` | You want to pin both                                  |
+| Tag                | Example             | Use when                                              |
+| ------------------ | ------------------- | ----------------------------------------------------- |
+| `phpX.Y`           | `php8.5`            | You want the latest image for a PHP version           |
+| `phpX.Y-MAJOR`     | `php8.5-10`         | You want updates, but not breaking changes            |
+| `phpX.Y-MINOR`     | `php8.5-10.0`       | You want fixes only - **recommended for building on** |
+| `phpX.Y-VERSION`   | `php8.5-10.0.10`    | You want to pin this image exactly                    |
+| `phpX.Y.Z`         | `php8.5.14`         | You want an exact PHP release                         |
+| `phpX.Y.Z-VERSION` | `php8.5.14-10.0.10` | You want to pin both                                  |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -71,9 +71,9 @@ There is no `latest` tag - always choose a PHP version.
 
 | PHP | Release | nginx | Alpine | PHP security support ends |
 | --- | ------- | ----- | ------ | ------------------------- |
-| 8.5 | 8.5.13  | 1.30  | 3.24   | 2029-12-31                |
-| 8.4 | 8.4.28  | 1.30  | 3.24   | 2028-12-31                |
-| 8.3 | 8.3.37  | 1.30  | 3.24   | 2027-12-31                |
+| 8.5 | 8.5.14  | 1.30  | 3.25   | 2029-12-31                |
+| 8.4 | 8.4.29  | 1.30  | 3.25   | 2028-12-31                |
+| 8.3 | 8.3.38  | 1.30  | 3.25   | 2027-12-31                |
 | 8.2 | 8.2.35  | 1.28  | 3.22   | 2026-12-31                |
 
 ## Configuration
@@ -244,7 +244,7 @@ Put your site in `overlay/www/public` (or mount it), nginx configuration in `ove
 ./run.sh         # builds the PHP 8.5 image and opens a shell (port 3000)
 ```
 
-`/test` runs this image's tests alongside the base images' tests, and fails if tests don't execute. As well as [the PHP image's tests](https://github.com/bfren/docker-php#testing), they check that `php-fpm` links to the versioned executable, the session and OPcache extensions are loaded, the PHP-FPM configuration is valid, override files merge in the right order, and `BF_PHP_LOAD_ENV` writes the right lines to `www.conf`.
+`/test` runs this image's tests alongside the base images' tests, and fails if tests don't execute. As well as [the PHP image's tests](https://github.com/bfren/docker-php#testing), they check that `php-fpm` links to the versioned executable, the session and OPcache extensions are loaded, the PHP-FPM configuration is valid, override files merge in the right order, expired sessions are removed, and `BF_PHP_LOAD_ENV` writes the right lines to `www.conf`.
 
 ## Troubleshooting
 
