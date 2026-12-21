@@ -16,7 +16,7 @@ export def clean [] {
         "-d" "session.gc_probability=1"
         "-d" "session.gc_divisor=1"
         "-d" $"session.gc_maxlifetime=($max_lifetime)"
-        "-r" "\"session_start(); session_destroy();\""
+        "-r" "session_start(); session_destroy();"
     ]
 
     # run as user www
